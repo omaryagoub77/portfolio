@@ -17,6 +17,7 @@ const form = document.querySelector("#signin-form, #signup-form");
 const message = document.querySelector("#auth-message");
 const loginLink = document.querySelector('.header-actions a[href="signin.html"]');
 const headerSignout = document.querySelector("[data-header-signout]");
+const ADMIN_EMAIL = "omaryagoub77@gmail.com";
 
 function logAuthError(context, error) {
   const details = error && typeof error === "object" ? error : {};
@@ -99,11 +100,22 @@ if (form) {
     message.hidden = false;
   }
 
-  function redirectHome() {
-    const destination = !isSignUp && new URLSearchParams(window.location.search).get("next") === "admin.html"
+  function redirectHome(user) {
+    const isAdmin = !isSignUp && user.email?.toLowerCase() === ADMIN_EMAIL;
+    const destination = isAdmin || (!isSignUp && new URLSearchParams(window.location.search).get("next") === "admin.html")
       ? "admin.html"
       : "index.html";
-    window.setTimeout(() => window.location.replace(destination), 800);
+    if (isAdmin) {
+      window.location.replace(destination);
+    } else {
+      window.setTimeout(() => window.location.replace(destination), 800);
+    }
+  }
+
+  function signedInMessage(user) {
+    return !isSignUp && user.email?.toLowerCase() === ADMIN_EMAIL
+      ? "You’re signed in. Opening your writing desk..."
+      : "You are signed in successfully. Taking you home...";
   }
 
   function getAuthErrorMessage(error) {
@@ -144,9 +156,9 @@ if (form) {
           const rememberMe = form.elements.namedItem("remember").checked;
           await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
         }
-        await signInWithPopup(auth, new GoogleAuthProvider());
-        showMessage(isSignUp ? "Your account is ready. Taking you home..." : "You are signed in successfully. Taking you home...", "success");
-        redirectHome();
+        const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+        showMessage(isSignUp ? "Your account is ready. Taking you home..." : signedInMessage(credential.user), "success");
+        redirectHome(credential.user);
       } catch (error) {
         logAuthError("Google sign-in request failed.", error);
         showMessage(getAuthErrorMessage(error));
@@ -207,10 +219,10 @@ if (form) {
 
       const rememberMe = form.elements.namedItem("remember").checked;
       await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
-      await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
-      showMessage("You are signed in successfully. Taking you home...", "success");
+      const credential = await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      showMessage(signedInMessage(credential.user), "success");
       form.reset();
-      redirectHome();
+      redirectHome(credential.user);
     } catch (error) {
       logAuthError("Authentication request failed.", error);
       showMessage(getAuthErrorMessage(error));

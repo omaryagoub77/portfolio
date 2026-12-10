@@ -37,6 +37,11 @@ const loginLink = requiredElement("#admin-login");
 const gateSignout = requiredElement("#admin-gate-signout");
 const shell = requiredElement("#admin-shell");
 const message = requiredElement("#admin-message");
+const confirmDialog = requiredElement("#admin-confirm-dialog");
+const confirmTitle = requiredElement("#admin-confirm-title");
+const confirmMessage = requiredElement("#admin-confirm-message");
+const confirmCancel = requiredElement("#admin-confirm-cancel");
+const confirmDelete = requiredElement("#admin-confirm-delete");
 const form = document.querySelector("#post-form");
 if (!(form instanceof HTMLFormElement)) {
   throw new Error('Required admin form "#post-form" is missing.');
@@ -72,6 +77,21 @@ function showGate(title, text, allowSignIn = false) {
   gateMessage.textContent = text;
   loginLink.hidden = !allowSignIn;
   gateSignout.hidden = allowSignIn;
+}
+
+function confirmAdminAction(title, text, actionLabel = "Yes, delete") {
+  confirmTitle.textContent = title;
+  confirmMessage.textContent = text;
+  confirmDelete.textContent = actionLabel;
+  return new Promise((resolve) => {
+    confirmDialog.returnValue = "cancel";
+    confirmDialog.addEventListener("close", () => {
+      resolve(confirmDialog.returnValue === "confirm");
+    }, { once: true });
+    confirmCancel.onclick = () => confirmDialog.close("cancel");
+    confirmDelete.onclick = () => confirmDialog.close("confirm");
+    confirmDialog.showModal();
+  });
 }
 
 function setPanel(name) {
@@ -289,7 +309,7 @@ async function updateContactMessage(contactMessage, changes) {
 }
 
 async function removeContactMessage(contactMessage) {
-  if (!window.confirm(`Delete the message from ${contactMessage.name}? This cannot be undone.`)) return;
+  if (!await confirmAdminAction("Delete this inquiry?", `Remove the message from ${contactMessage.name}? This can’t be undone.`)) return;
   try {
     await deleteDoc(doc(db, "contactMessages", contactMessage.id));
     await refreshContactMessages();
@@ -318,7 +338,7 @@ function resetEditor() {
 }
 
 async function removePost(post) {
-  if (!window.confirm(`Delete “${post.title}”? This cannot be undone.`)) return;
+  if (!await confirmAdminAction("Delete this post?", `Remove “${post.title}” from your writing desk? This can’t be undone.`)) return;
   try {
     await deleteDoc(doc(db, "posts", post.id));
     await refreshPosts();

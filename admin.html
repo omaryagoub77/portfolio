@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="admin-page">
   <section class="admin-gate" id="admin-gate" aria-live="polite">
@@ -68,7 +68,7 @@
 
       <section class="admin-panel" id="editor-panel" aria-labelledby="editor-title" hidden>
         <div class="admin-heading"><div><p class="eyebrow">The writing desk</p><h1 id="editor-title">New post</h1><p>Save a draft now, or publish it for everyone to read.</p></div></div>
-        <form class="post-editor" id="post-form">
+        <form class="post-editor" id="post-form" novalidate>
           <input id="post-id" name="postId" type="hidden">
           <div class="contact-field"><label for="post-title">Title</label><input id="post-title" name="title" maxlength="120" placeholder="Give your post a title" required></div>
           <div class="contact-field"><label for="post-category">Category</label><input id="post-category" name="category" maxlength="50" placeholder="e.g. Frontend development" required></div>
@@ -83,6 +83,15 @@
       </section>
     </main>
   </div>
+  <dialog class="admin-confirm-dialog" id="admin-confirm-dialog" aria-labelledby="admin-confirm-title" aria-describedby="admin-confirm-message">
+    <p class="eyebrow">One last check</p>
+    <h2 id="admin-confirm-title">Remove this item?</h2>
+    <p id="admin-confirm-message"></p>
+    <div class="admin-confirm-actions">
+      <button class="button button-outline" id="admin-confirm-cancel" type="button" autofocus>Keep it</button>
+      <button class="button button-dark admin-confirm-delete" id="admin-confirm-delete" type="button">Yes, delete</button>
+    </div>
+  </dialog>
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>
