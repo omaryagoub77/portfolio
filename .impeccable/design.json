@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00+02:00",
+  "title": "Omar Yagoub Portfolio",
+  "extensions": {
+    "shadows": [
+      { "name": "floating-navigation", "value": "0 8px 24px rgba(0, 0, 0, .32)", "purpose": "Separates the lifted glass header from the page beneath it." },
+      { "name": "navigation-menu", "value": "0 8px 24px rgba(0, 0, 0, .36)", "purpose": "Separates the open compact menu from content beneath it." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.2, .75, .25, 1)", "purpose": "Eases the header into its floating position and the menu into view." },
+      { "name": "scroll-reveal", "value": "cubic-bezier(.22, .8, .25, 1)", "purpose": "Eases selected content into view once on the homepage." },
+      { "name": "navigation-indicator", "value": "360ms cubic-bezier(.22, .8, .25, 1)", "purpose": "Moves the active tint continuously between navigation links." }
+    ],
+    "breakpoints": [
+      { "name": "narrow-phone", "value": "380px" },
+      { "name": "single-column-hero", "value": "620px" },
+      { "name": "stacked-projects", "value": "820px" },
+      { "name": "compact-navigation", "value": "1060px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid orange for the main action in a group.",
+      "html": "<button class=\"ds-primary\">View my work</button>",
+      "css": ".ds-primary { min-height: 48px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-pill, 9999px); color: var(--accent-ink, #160e16); background: var(--accent, #ff582a); font: 700 .9375rem/1.35 var(--body, sans-serif); cursor: pointer; } .ds-primary:hover { background: var(--accent-light, #ffad89); } .ds-primary:focus-visible { outline: 2px solid var(--accent-light, #ffad89); outline-offset: 4px; }"
+    },
+    {
+      "name": "Outline button",
+      "kind": "button",
+      "description": "A supporting action with a visible edge.",
+      "html": "<button class=\"ds-outline\">Let’s work together</button>",
+      "css": ".ds-outline { min-height: 48px; padding: 8px 20px; border: 1px solid var(--line-strong, #8e7279); border-radius: var(--radius-pill, 9999px); color: var(--ink, #fff7f3); background: transparent; font: 700 .9375rem/1.35 var(--body, sans-serif); cursor: pointer; } .ds-outline:hover { color: var(--accent-light, #ffad89); border-color: currentColor; } .ds-outline:focus-visible { outline: 2px solid var(--accent-light, #ffad89); outline-offset: 4px; }"
+    },
+    {
+      "name": "Project tag",
+      "kind": "chip",
+      "description": "Short static metadata for projects, articles, or learning areas.",
+      "html": "<span class=\"ds-tag\">JavaScript</span>",
+      "css": ".ds-tag { display: inline-block; padding: 4px 10px; border: 1px solid var(--line, #47363d); border-radius: var(--radius-pill, 9999px); color: var(--ink, #fff7f3); background: var(--paper, #1c151b); font: .8125rem/1.4 var(--body, sans-serif); }"
+    },
+    {
+      "name": "Contact field",
+      "kind": "input",
+      "description": "Always pairs a persistent label with a rounded field.",
+      "html": "<label class=\"ds-label\">Your name<input class=\"ds-field\" name=\"name\" autocomplete=\"name\"></label>",
+      "css": ".ds-label { display: grid; gap: 6px; color: var(--ink, #fff7f3); font: 700 1rem/1.6 var(--body, sans-serif); } .ds-field { min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-strong, #8e7279); border-radius: var(--radius-field, 14px); color: var(--ink, #fff7f3); background: var(--field, #21181f); font: 1rem var(--body, sans-serif); } .ds-field:focus-visible { outline: 2px solid var(--accent-light, #ffad89); outline-offset: 4px; border-color: var(--accent-light, #ffad89); }"
+    },
+    {
+      "name": "Floating navigation",
+      "kind": "nav",
+      "description": "Rounded navigation with a clear initial state and a translucent glass surface on scroll.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#home\" aria-current=\"location\">Home</a><a href=\"#work\">My work</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 8px; padding: 8px; border: 1px solid rgba(255, 247, 243, .22); border-radius: var(--radius-pill, 9999px); background: var(--soft, #100d12); box-shadow: inset 0 1px 0 rgba(255, 247, 243, .17), 0 8px 24px rgba(0, 0, 0, .32); } @supports (backdrop-filter: blur(8px)) { .ds-nav { background-color: rgba(16, 13, 18, .69); backdrop-filter: blur(8px) saturate(115%); } } .ds-nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 8px; border-radius: var(--radius-pill, 9999px); color: var(--muted, #c2b1b0); font: 600 .875rem var(--body, sans-serif); text-decoration: none; } .ds-nav a:hover { background: var(--field, #21181f); } .ds-nav a[aria-current] { color: var(--ink, #fff7f3); background-color: rgba(255, 173, 137, .16); } .ds-nav a:focus-visible { outline: 2px solid var(--accent-light, #ffad89); }"
+    }
+  ]
+}
